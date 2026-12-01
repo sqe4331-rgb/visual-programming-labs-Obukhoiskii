@@ -30,7 +30,7 @@
 
 \## Ссылка на dev-версию приложения
 
-\[ВСТАВЬТЕ СЮДА ССЫЛКУ ИЗ PREVIEW]
+\https://my-app-261201-55870.bubbleapps.io/version-test/dashboard1?debug_mode=true
 
 
 
