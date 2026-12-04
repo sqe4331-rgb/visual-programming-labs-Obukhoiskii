@@ -9,27 +9,39 @@
 
 ## Способ установки
 
-На машине не был установлен Docker, поэтому n8n и Redis запущены нативно на Windows. Для n8n использован официальный npm-пакет, для Redis — сборка Redis для Windows (tporadowski/redis 5.0.14.1).
+n8n и Redis запущены в Docker Desktop. Для работы Linux-контейнеров на Windows предварительно установлены WSL 2 и компонент «Платформа виртуальной машины».
 
-- Node.js: v24.23.0
-- n8n: 1.123.103 (npm, локальная установка в `C:\Users\sqe\n8n-app`)
-- Redis: 5.0.14.1 (Windows build), порт 6379
-- Каталог данных n8n: `C:\Users\sqe\n8n-data` (аналог volume `/home/node/.n8n`)
-- Рабочая папка: `C:\Users\sqe\n8n-data-files` (аналог volume `/data`)
+- Docker Desktop: 29.10.1 (движок WSL 2)
+- n8n: образ `n8nio/n8n:1.123.103`, порт 5678
+- Redis: образ `redis:7`, порт 6379
+- Volume с данными n8n: `n8n_data` → `/home/node/.n8n`
+- Volume для файлов: `n8n_files` → `/data`
 
-Эквивалентный запуск через Docker, который указан в задании:
+Создание volume и запуск контейнеров:
 
 ```bash
 docker volume create n8n_data
-docker run -d --name n8n -p 5678:5678 \
+docker volume create n8n_files
+
+docker run -d --name n8n --restart unless-stopped \
+  -p 5678:5678 \
   -v n8n_data:/home/node/.n8n \
-  -v C:\Users\sqe\n8n-data-files:/data \
+  -v n8n_files:/data \
   -e N8N_SECURE_COOKIE=false \
-  n8nio/n8n
+  -e N8N_DIAGNOSTICS_ENABLED=false \
+  -e GENERIC_TIMEZONE=Europe/Moscow \
+  n8nio/n8n:1.123.103
+
+docker run -d --name redis --restart unless-stopped \
+  -p 6379:6379 redis:7
 ```
 
+Проверка контейнеров:
+
 ```bash
-docker run -d --name redis -p 6379:6379 redis:7
+docker ps
+docker exec redis redis-cli ping
+# PONG
 ```
 
 После запуска n8n открыт по адресу http://localhost:5678, создан аккаунт владельца (email `obukhovskii@example.com`).

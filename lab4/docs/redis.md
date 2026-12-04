@@ -2,23 +2,16 @@
 
 ## Запуск Redis
 
-Docker-вариант из задания:
+Redis запущен контейнером из официального образа:
 
 ```bash
-docker run -d --name redis -p 6379:6379 redis:7
-```
-
-Так как Docker на машине не установлен, использован Windows-сборка Redis 5.0.14.1:
-
-```powershell
-cd C:\Users\sqe\redis
-.\redis-server.exe .\redis.windows.conf
+docker run -d --name redis --restart unless-stopped -p 6379:6379 redis:7
 ```
 
 Проверка:
 
-```powershell
-.\redis-cli.exe ping
+```bash
+docker exec redis redis-cli ping
 # PONG
 ```
 
@@ -27,7 +20,7 @@ cd C:\Users\sqe\redis
 В n8n созданы credentials типа **Redis**:
 
 - Name: `Redis account`
-- Host: `127.0.0.1` (при запуске n8n в Docker использовался бы `host.docker.internal`)
+- Host: `host.docker.internal` (n8n и Redis запущены в отдельных контейнерах; `127.0.0.1` внутри контейнера n8n указывал бы на сам контейнер)
 - Port: `6379`
 - Password: пустой
 - Database: `0`
@@ -41,7 +34,7 @@ cd C:\Users\sqe\redis
 - Redis Set: ключ `obukhovskii`, значение `Обуховский Кирилл, СДП УИР-241, lab4`.
 - Redis Get: читает ключ `obukhovskii`.
 
-После ручного запуска вторая нода возвращает значение ключа — это видно в панели OUTPUT на скриншоте `08-redis-set-get.png`.
+После ручного запуска вторая нода возвращает значение ключа — это видно в панели OUTPUT на скриншоте `08-redis-set-get-data.png`.
 
 ## Workflow 2 — удаление и проверка отсутствия
 
@@ -59,17 +52,17 @@ cd C:\Users\sqe\redis
 
 ## Проверка через redis-cli
 
-```powershell
-.\redis-cli.exe GET obukhovskii
+```bash
+docker exec redis redis-cli GET obukhovskii
 # "Обуховский Кирилл, СДП УИР-241, lab4"
 
-.\redis-cli.exe DEL obukhovskii
+docker exec redis redis-cli DEL obukhovskii
 # (integer) 1
 
-.\redis-cli.exe EXISTS obukhovskii
+docker exec redis redis-cli EXISTS obukhovskii
 # (integer) 0
 ```
 
 ## Как это работает
 
-Redis — хранилище «ключ → значение» в памяти. Нода Redis Set выполняет команду `SET`, Get — `GET`, Delete — `DEL`. Команда `EXISTS` в ноде отсутствует, поэтому в workflow используется `GET`: для удалённого ключа он возвращает `null`. n8n подключается к Redis по TCP (по умолчанию порт 6379) через credentials. При запуске n8n в контейнере Redis на хосте доступен по имени `host.docker.internal`, при нативном запуске — по `127.0.0.1`.
+Redis — хранилище «ключ → значение» в памяти. Нода Redis Set выполняет команду `SET`, Get — `GET`, Delete — `DEL`. Команда `EXISTS` в ноде отсутствует, поэтому в workflow используется `GET`: для удалённого ключа он возвращает `null`. n8n подключается к Redis по TCP (по умолчанию порт 6379) через credentials. Оба сервиса запущены в отдельных контейнерах, порт 6379 опубликован на хосте, поэтому n8n обращается к Redis по адресу `host.docker.internal:6379`.
