@@ -1,0 +1,61 @@
+{
+  "name": "Lab4 Obukhovskii 06 - Schedule Trigger",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "88888888-8888-4888-8888-888888888801",
+      "name": "Every minute",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const now = new Date();\n\nreturn {\n  json: {\n    currentTime: now.toISOString(),\n    localTime: now.toLocaleString('ru-RU'),\n    unix: now.getTime(),\n    workflow: 'lab4-schedule',\n    author: 'Обуховский',\n    group: 'СДП УИР-241'\n  }\n};"
+      },
+      "id": "33333333-3333-4333-8333-333333333306",
+      "name": "Return current time",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        20,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every minute": {
+      "main": [
+        [
+          {
+            "node": "Return current time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "44444444-4444-4444-8444-444444444406",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "tags": []
+}
