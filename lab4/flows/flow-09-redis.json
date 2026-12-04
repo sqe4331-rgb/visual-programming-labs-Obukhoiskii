@@ -1,0 +1,94 @@
+{
+  "name": "Lab4 Obukhovskii 09 - Redis Set and Get",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "11111111-1111-4111-8111-111111111109",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "set",
+        "key": "obukhovskii",
+        "value": "Обуховский Кирилл, СДП УИР-241, lab4",
+        "expire": false
+      },
+      "id": "99999999-9999-4999-8999-999999999901",
+      "name": "Redis Set",
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        0
+      ],
+      "credentials": {
+        "redis": {
+          "id": "O3AUMn8yqsTKEjm3",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "value",
+        "key": "obukhovskii",
+        "options": {}
+      },
+      "id": "99999999-9999-4999-8999-999999999902",
+      "name": "Redis Get",
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        180,
+        0
+      ],
+      "credentials": {
+        "redis": {
+          "id": "O3AUMn8yqsTKEjm3",
+          "name": "Redis account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Redis Set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis Set": {
+      "main": [
+        [
+          {
+            "node": "Redis Get",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "44444444-4444-4444-8444-444444444409",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "tags": []
+}
