@@ -1,0 +1,74 @@
+{
+  "name": "Lab4 Obukhovskii 02 - Code basics",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "11111111-1111-4111-8111-111111111102",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = ['Обуховский', 'Кирилл', 'СДП УИР-241'];\nconst user = {\n  surname: 'Обуховский',\n  name: 'Кирилл',\n  group: 'СДП УИР-241',\n  lab: 4\n};\n\nlet summary = '';\nfor (const item of items) {\n  summary += item + '; ';\n}\n\nif (user.group.includes('УИР')) {\n  summary += 'группа найдена';\n} else {\n  summary += 'группа не найдена';\n}\n\nreturn {\n  json: {\n    payload: summary,\n    user,\n    itemsCount: items.length,\n    lab: user.lab\n  }\n};"
+      },
+      "id": "33333333-3333-4333-8333-333333333302",
+      "name": "Code with JS basics",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -40,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "55555555-5555-4555-8555-555555555501",
+      "name": "NoOp",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        200,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code with JS basics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code with JS basics": {
+      "main": [
+        [
+          {
+            "node": "NoOp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "44444444-4444-4444-8444-444444444402",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "tags": []
+}
