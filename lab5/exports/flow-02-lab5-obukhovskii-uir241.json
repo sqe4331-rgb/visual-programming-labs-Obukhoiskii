@@ -1,0 +1,824 @@
+{
+  "version": "6.1",
+  "id": "txt6o8rumym0umnvhdf0gaud",
+  "name": "lab5-obukhovskii-uir241-chatbot",
+  "events": [
+    {
+      "id": "k6kY6gwRE6noPoYQNGzgUq",
+      "outgoingEdgeId": "oNvqaqNExdSH2kKEhKZHuE",
+      "graphCoordinates": {
+        "x": 0,
+        "y": 0
+      },
+      "type": "start"
+    }
+  ],
+  "groups": [
+    {
+      "id": "kinRXxYop2X4d7F9qt8WNB",
+      "title": "Приветствие",
+      "graphCoordinates": {
+        "x": 0,
+        "y": 0
+      },
+      "blocks": [
+        {
+          "id": "sc74e9e4f0cd15d9bf51d1f7",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Здравствуйте! Я чат-бот студии "
+                  },
+                  {
+                    "text": "Обуховский",
+                    "bold": true
+                  },
+                  {
+                    "text": " (УИР-241). Помогу подобрать услугу и рассчитать ориентир по бюджету."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "sec9f86bfbac396036597c77",
+          "type": "image",
+          "content": {
+            "url": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop"
+          }
+        },
+        {
+          "id": "s48c5d24924880ea611cb664",
+          "type": "choice input",
+          "items": [
+            {
+              "id": "i26ffae7720f2c9fe7b5487c",
+              "content": "Начать подбор"
+            }
+          ],
+          "options": {
+            "buttonLabel": "Начать подбор"
+          },
+          "outgoingEdgeId": "ec535f5c0ffefbeb13b0e87f"
+        }
+      ]
+    },
+    {
+      "id": "q5dAhqSTCaNdiGSJm9B9Rw",
+      "title": "Знакомство",
+      "graphCoordinates": {
+        "x": 400,
+        "y": 0
+      },
+      "blocks": [
+        {
+          "id": "s04e9c280bd354fff30fbdbe",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Как к вам обращаться?"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s431b0792e81e8679a122a30",
+          "type": "text input",
+          "options": {
+            "variableId": "giiLFGw5xXBCHzvp1qAbdX",
+            "labels": {
+              "placeholder": "Например, Кирилл",
+              "button": "Продолжить"
+            },
+            "inputMode": "text"
+          },
+          "outgoingEdgeId": "eac7326676c70ea60356a414"
+        }
+      ]
+    },
+    {
+      "id": "o4SH1UtKANnW5N5D67oZUz",
+      "title": "Почта",
+      "graphCoordinates": {
+        "x": 800,
+        "y": 0
+      },
+      "blocks": [
+        {
+          "id": "sb6162028801c02527c86946",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Приятно познакомиться, "
+                  },
+                  {
+                    "text": "{{Name}}"
+                  },
+                  {
+                    "text": "! Куда отправить подборку и смету?"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s710aac1775726a7a498601a",
+          "type": "email input",
+          "options": {
+            "variableId": "v3VFChNVSCXQ2rXv4DrJ8Ah",
+            "labels": {
+              "placeholder": "name@company.ru",
+              "button": "Отправить"
+            },
+            "retryMessageContent": "Кажется, в адресе опечатка. Проверьте формат: name@company.ru"
+          },
+          "outgoingEdgeId": "edb1ba640c7e3c4e99eec6d8"
+        }
+      ]
+    },
+    {
+      "id": "fKqRz7iswk7ULaj5PJocZL",
+      "title": "Услуга",
+      "graphCoordinates": {
+        "x": 1200,
+        "y": 0
+      },
+      "blocks": [
+        {
+          "id": "sc8a412a7ecc6319d98e0eab",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Какое направление вам ближе?"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s98d31174a600468324a2d36",
+          "type": "choice input",
+          "items": [
+            {
+              "id": "ic5aee366d23e738c6ddb9e3",
+              "content": "Разработка сайта"
+            },
+            {
+              "id": "ifeb60f01c50eec5d8f03464",
+              "content": "Контент-маркетинг"
+            },
+            {
+              "id": "ife1f413827a4074fa6aa99c",
+              "content": "Продвижение в соцсетях"
+            },
+            {
+              "id": "ica7b1327aa8c0b1b5afc748",
+              "content": "UI/UX-дизайн"
+            }
+          ],
+          "options": {
+            "variableId": "v2cff60126780fdfdb9133fe",
+            "buttonLabel": "Выбрать направление"
+          },
+          "outgoingEdgeId": "e5736697e65d29442cdc1885"
+        }
+      ]
+    },
+    {
+      "id": "7qHBEyCMvKEJryBHzPmHjV",
+      "title": "Задача",
+      "graphCoordinates": {
+        "x": 1600,
+        "y": 0
+      },
+      "blocks": [
+        {
+          "id": "s7b37a07efd4d153e7ec1717",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Расскажите о задаче: что нужно сделать, какие сроки и ориентиры по бюджету?"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s85cb36caf15b994643cf7d7",
+          "type": "text input",
+          "options": {
+            "variableId": "v246106df5d05e7a43bb71db",
+            "isLong": true,
+            "labels": {
+              "placeholder": "Например: лендинг для запуска курса, до конца месяца",
+              "button": "Отправить"
+            },
+            "inputMode": "text"
+          },
+          "outgoingEdgeId": "e73e540de2480b5e8a4ea1f3"
+        }
+      ]
+    },
+    {
+      "id": "g6961713c73ce7438edfb0e0",
+      "title": "Оценка лида",
+      "graphCoordinates": {
+        "x": 2000,
+        "y": 0
+      },
+      "blocks": [
+        {
+          "id": "s3067c6a7c78b133b0c437c9",
+          "type": "Set variable",
+          "options": {
+            "type": "Custom",
+            "variableId": "va31961eca888f9b14869309",
+            "expressionToEvaluate": "Лид: {{Service}}",
+            "isCode": false,
+            "isExecutedOnClient": false
+          }
+        },
+        {
+          "id": "sceb968d245cc2d724dea7b6",
+          "type": "Set variable",
+          "options": {
+            "type": "Custom",
+            "variableId": "vbe00f0d56208775884e1d46",
+            "expressionToEvaluate": "{{Name}} · {{Email}} · {{Service}} · {{Task}}",
+            "isCode": false,
+            "isExecutedOnClient": false
+          },
+          "outgoingEdgeId": "e5fd482393d3d9182bb91e6e"
+        }
+      ]
+    },
+    {
+      "id": "gab41b4259eca297aac38c0f",
+      "title": "Маршрутизация",
+      "graphCoordinates": {
+        "x": 2400,
+        "y": 0
+      },
+      "blocks": [
+        {
+          "id": "s260a0107f46e273d99d957c",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "id45322dfbbca880c7073089",
+              "content": {
+                "logicalOperator": "AND",
+                "comparisons": [
+                  {
+                    "id": "rac70f12649183480c4127e6",
+                    "variableId": "v2cff60126780fdfdb9133fe",
+                    "comparisonOperator": "Equal to",
+                    "value": "Разработка сайта"
+                  }
+                ]
+              },
+              "outgoingEdgeId": "ec880703d233aff64bc82431"
+            }
+          ],
+          "outgoingEdgeId": "e559da8878775c9a12a8a0f6"
+        }
+      ]
+    },
+    {
+      "id": "ga5cd849e250c1bb1a768889",
+      "title": "Смета сайта",
+      "graphCoordinates": {
+        "x": 2800,
+        "y": -220
+      },
+      "blocks": [
+        {
+          "id": "s0cfe11b9de79482cad74ba9",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Отличный выбор! Сайт под ключ с адаптивом, SEO-базой и аналитикой — ориентир "
+                  },
+                  {
+                    "text": "от 120 000 ₽",
+                    "bold": true
+                  },
+                  {
+                    "text": ". Точную смету менеджер пришлёт после короткого созвона."
+                  }
+                ]
+              }
+            ]
+          },
+          "outgoingEdgeId": "e5b67f39a86e29f8680cff55"
+        }
+      ]
+    },
+    {
+      "id": "gcbe39865d105c8e32f30dc0",
+      "title": "Другие услуги",
+      "graphCoordinates": {
+        "x": 2800,
+        "y": 220
+      },
+      "blocks": [
+        {
+          "id": "s6be65325bbb75677bb3a29a",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Принято! По направлению «{{Service}}» подготовим индивидуальное предложение и пришлём его на "
+                  },
+                  {
+                    "text": "{{Email}}"
+                  },
+                  {
+                    "text": "."
+                  }
+                ]
+              }
+            ]
+          },
+          "outgoingEdgeId": "eacca019f6efa3bf3c16567e"
+        }
+      ]
+    },
+    {
+      "id": "ga375e936aa7f2599d0be525",
+      "title": "Передача заявки",
+      "graphCoordinates": {
+        "x": 3200,
+        "y": 0
+      },
+      "blocks": [
+        {
+          "id": "sf3312b87d01956ed3cd7468",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Секунду, передаю заявку менеджеру…"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s1e8d0c15e55e3dc62f2f239",
+          "type": "Webhook",
+          "options": {
+            "webhook": {
+              "method": "POST",
+              "url": "https://httpbin.org/post",
+              "headers": [
+                {
+                  "id": "h8c9b23ed5c261c6575d1b78",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"name\":\"{{Name}}\",\"email\":\"{{Email}}\",\"service\":\"{{Service}}\",\"task\":\"{{Task}}\",\"status\":\"{{lead_status}}\",\"source\":\"typebot-lab5-uir241\"}"
+            },
+            "isCustomBody": true,
+            "timeout": 20,
+            "responseVariableMapping": [
+              {
+                "id": "rc0c7123f42b5dfe0b7c03f9",
+                "variableId": "v55b812358ec1ed80c59dc65",
+                "bodyPath": "statusCode"
+              },
+              {
+                "id": "rea79e945c8a015fabe7d0eb",
+                "variableId": "v2fe383dc2cad588346044c4",
+                "bodyPath": "data.origin"
+              }
+            ]
+          },
+          "outgoingEdgeId": "e7ac2c9fb75216a6452b07a9"
+        }
+      ]
+    },
+    {
+      "id": "gf3387384d886609245351e3",
+      "title": "Итог",
+      "graphCoordinates": {
+        "x": 3600,
+        "y": 0
+      },
+      "blocks": [
+        {
+          "id": "s27b49071b4cc72944fe37a8",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Готово, "
+                  },
+                  {
+                    "text": "{{Name}}"
+                  },
+                  {
+                    "text": "! Заявка по направлению «{{Service}}» принята."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s89a0072164261144ae98dd0",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Ответ придёт на "
+                  },
+                  {
+                    "text": "{{Email}}"
+                  },
+                  {
+                    "text": " в течение рабочего дня. Статус лида: "
+                  },
+                  {
+                    "text": "{{lead_status}}",
+                    "bold": true
+                  },
+                  {
+                    "text": "."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "sbd72b0fd5b4103955d466fa",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Передача заявки в CRM: HTTP "
+                  },
+                  {
+                    "text": "{{http_status}}",
+                    "bold": true
+                  },
+                  {
+                    "text": ". Ответ сервера получен."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s88244ba56a87bd1db80109d",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Спасибо, что выбрали студию Обуховский. Хорошего дня!"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "oNvqaqNExdSH2kKEhKZHuE",
+      "from": {
+        "eventId": "k6kY6gwRE6noPoYQNGzgUq"
+      },
+      "to": {
+        "groupId": "kinRXxYop2X4d7F9qt8WNB"
+      }
+    },
+    {
+      "id": "ec535f5c0ffefbeb13b0e87f",
+      "from": {
+        "blockId": "s48c5d24924880ea611cb664"
+      },
+      "to": {
+        "groupId": "q5dAhqSTCaNdiGSJm9B9Rw"
+      }
+    },
+    {
+      "id": "eac7326676c70ea60356a414",
+      "from": {
+        "blockId": "s431b0792e81e8679a122a30"
+      },
+      "to": {
+        "groupId": "o4SH1UtKANnW5N5D67oZUz"
+      }
+    },
+    {
+      "id": "edb1ba640c7e3c4e99eec6d8",
+      "from": {
+        "blockId": "s710aac1775726a7a498601a"
+      },
+      "to": {
+        "groupId": "fKqRz7iswk7ULaj5PJocZL"
+      }
+    },
+    {
+      "id": "e5736697e65d29442cdc1885",
+      "from": {
+        "blockId": "s98d31174a600468324a2d36"
+      },
+      "to": {
+        "groupId": "7qHBEyCMvKEJryBHzPmHjV"
+      }
+    },
+    {
+      "id": "e73e540de2480b5e8a4ea1f3",
+      "from": {
+        "blockId": "s85cb36caf15b994643cf7d7"
+      },
+      "to": {
+        "groupId": "g6961713c73ce7438edfb0e0"
+      }
+    },
+    {
+      "id": "e5fd482393d3d9182bb91e6e",
+      "from": {
+        "blockId": "sceb968d245cc2d724dea7b6"
+      },
+      "to": {
+        "groupId": "gab41b4259eca297aac38c0f"
+      }
+    },
+    {
+      "id": "ec880703d233aff64bc82431",
+      "from": {
+        "blockId": "s260a0107f46e273d99d957c",
+        "itemId": "id45322dfbbca880c7073089"
+      },
+      "to": {
+        "groupId": "ga5cd849e250c1bb1a768889"
+      }
+    },
+    {
+      "id": "e559da8878775c9a12a8a0f6",
+      "from": {
+        "blockId": "s260a0107f46e273d99d957c"
+      },
+      "to": {
+        "groupId": "gcbe39865d105c8e32f30dc0"
+      }
+    },
+    {
+      "id": "e5b67f39a86e29f8680cff55",
+      "from": {
+        "blockId": "s0cfe11b9de79482cad74ba9"
+      },
+      "to": {
+        "groupId": "ga375e936aa7f2599d0be525"
+      }
+    },
+    {
+      "id": "eacca019f6efa3bf3c16567e",
+      "from": {
+        "blockId": "s6be65325bbb75677bb3a29a"
+      },
+      "to": {
+        "groupId": "ga375e936aa7f2599d0be525"
+      }
+    },
+    {
+      "id": "e7ac2c9fb75216a6452b07a9",
+      "from": {
+        "blockId": "s1e8d0c15e55e3dc62f2f239"
+      },
+      "to": {
+        "groupId": "gf3387384d886609245351e3"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "id": "giiLFGw5xXBCHzvp1qAbdX",
+      "name": "Name",
+      "isSessionVariable": false
+    },
+    {
+      "id": "v3VFChNVSCXQ2rXv4DrJ8Ah",
+      "name": "Email",
+      "isSessionVariable": false
+    },
+    {
+      "id": "v2cff60126780fdfdb9133fe",
+      "name": "Service",
+      "isSessionVariable": false
+    },
+    {
+      "id": "v246106df5d05e7a43bb71db",
+      "name": "Task",
+      "isSessionVariable": false
+    },
+    {
+      "id": "va31961eca888f9b14869309",
+      "name": "lead_status",
+      "isSessionVariable": false
+    },
+    {
+      "id": "vbe00f0d56208775884e1d46",
+      "name": "lead_summary",
+      "isSessionVariable": false
+    },
+    {
+      "id": "v2fe383dc2cad588346044c4",
+      "name": "request_origin",
+      "isSessionVariable": false
+    },
+    {
+      "id": "v55b812358ec1ed80c59dc65",
+      "name": "http_status",
+      "isSessionVariable": false
+    }
+  ],
+  "theme": {
+    "general": {
+      "font": {
+        "type": "Google",
+        "family": "Manrope"
+      },
+      "background": {
+        "type": "Color",
+        "content": "#0B1120"
+      },
+      "progressBar": {
+        "isEnabled": true,
+        "color": "#F59E0B",
+        "backgroundColor": "#1E293B",
+        "placement": "Top",
+        "thickness": 4,
+        "position": "absolute"
+      }
+    },
+    "chat": {
+      "container": {
+        "maxWidth": "900px",
+        "backgroundColor": "#0F172A",
+        "color": "#E2E8F0",
+        "border": {
+          "thickness": 1,
+          "color": "#334155",
+          "roundeness": "large"
+        },
+        "shadow": "xl",
+        "opacity": 1
+      },
+      "hostAvatar": {
+        "isEnabled": true,
+        "url": "https://api.dicebear.com/9.x/bottts/png?seed=ObukhovskiiUIR241&size=128"
+      },
+      "guestAvatar": {
+        "isEnabled": false
+      },
+      "hostBubbles": {
+        "backgroundColor": "#1E293B",
+        "color": "#E2E8F0",
+        "border": {
+          "thickness": 1,
+          "color": "#334155",
+          "roundeness": "large"
+        },
+        "shadow": "sm"
+      },
+      "guestBubbles": {
+        "backgroundColor": "#F59E0B",
+        "color": "#111827",
+        "border": {
+          "thickness": 0,
+          "roundeness": "large"
+        }
+      },
+      "buttons": {
+        "backgroundColor": "#F59E0B",
+        "color": "#111827",
+        "border": {
+          "thickness": 0,
+          "roundeness": "medium"
+        }
+      },
+      "inputs": {
+        "backgroundColor": "#0B1120",
+        "color": "#F8FAFC",
+        "placeholderColor": "#94A3B8",
+        "border": {
+          "thickness": 1,
+          "color": "#475569",
+          "roundeness": "medium"
+        }
+      },
+      "buttonsInput": {
+        "layout": "vertical"
+      }
+    },
+    "customCss": ".typebot-container a { color: #F59E0B; }\n.typebot-container ::selection { background: #F59E0B; color: #111827; }"
+  },
+  "selectedThemeTemplateId": null,
+  "settings": {
+    "general": {
+      "isBrandingEnabled": true,
+      "isTypingEmulationEnabled": true,
+      "isInputPrefillEnabled": false,
+      "isHideQueryParamsEnabled": true,
+      "isNewResultOnRefreshEnabled": true,
+      "systemMessages": {
+        "invalidMessage": "Пожалуйста, выберите один из вариантов или введите корректный ответ.",
+        "botClosed": "Чат завершён. Если понадобится помощь — начните диалог заново.",
+        "networkErrorTitle": "Нет соединения",
+        "networkErrorMessage": "Проверьте подключение к интернету и попробуйте отправить ответ ещё раз.",
+        "popupBlockedTitle": "Браузер заблокировал окно",
+        "popupBlockedDescription": "Разрешите всплывающие окна для этого сайта и повторите попытку.",
+        "popupBlockedButtonLabel": "Открыть",
+        "fileUploadError": "Не удалось загрузить файл. Попробуйте ещё раз.",
+        "fileUploadSizeError": "Файл слишком большой. Выберите файл меньшего размера.",
+        "whatsAppPictureChoiceSelectLabel": "Выберите вариант"
+      }
+    },
+    "typingEmulation": {
+      "enabled": true,
+      "speed": 300,
+      "maxDelay": 3000,
+      "delayBetweenBubbles": 0,
+      "isDisabledOnFirstMessage": false
+    },
+    "metadata": {
+      "title": "Студия Обуховский · чат-бот УИР-241",
+      "description": "Чат-бот студии Обуховский: подбор услуги, расчёт ориентира и передача заявки менеджеру.",
+      "allowIndexing": false
+    },
+    "publicShare": {
+      "isEnabled": true
+    }
+  },
+  "createdAt": "2026-12-04T20:53:22.762Z",
+  "updatedAt": "2026-12-06T10:00:04.003Z",
+  "icon": "🎯",
+  "folderId": null,
+  "publicId": "lab5-obukhovskii-uir241",
+  "customDomain": null,
+  "workspaceId": "cmx9gid2w000029mfn99jahms",
+  "resultsTablePreferences": null,
+  "isArchived": false,
+  "isClosed": false,
+  "whatsAppCredentialsId": null,
+  "riskLevel": null,
+  "spaceId": null
+}
