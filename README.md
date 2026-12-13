@@ -9,3 +9,4 @@
 | 3 | Bubble | [lab3](lab3/docs/report.md) |
 | 4 | n8n | [lab4](lab4/docs/report.md) |
 | 5 | Чат-боты (Typebot) | [lab5](lab5/docs/report.md) |
+| 6 | Kodular | [lab6](lab6/docs/report.md) |
